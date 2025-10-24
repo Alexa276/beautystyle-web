@@ -1,0 +1,401 @@
+/* ======= ESTILOS GENERALES ======= */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-image: url('./background.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #333;
+    font-size: 17px; 
+}
+
+/* ======= NAVBAR ======= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #1f1f1f 0%, #2e2a24 60%, #3e3220 100%);
+    padding: 14px 45px;
+    color: #fdfdfd;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid #d4af7f;
+    transition: all 0.3s ease;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #d4af7f;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.username {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffd974;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 6px rgba(255, 217, 116, 0.4);
+}
+
+/* ======= MENÚ ======= */
+.navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-menu a {
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-menu a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #ffd974;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-menu a:hover::after {
+    width: 60%;
+}
+
+.navbar-menu a:hover {
+    color: #ffd974;
+    transform: translateY(-1px);
+}
+
+/* ======= BOTÓN CERRAR SESIÓN ======= */
+.logout-button {
+    background: linear-gradient(90deg, #ff5a4e, #d43732);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 90, 78, 0.3);
+    line-height: normal;
+}
+
+.logout-button:hover {
+    background: linear-gradient(90deg, #c12e2a, #ff3b30);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 90, 78, 0.45);
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 14px 20px;
+        gap: 10px;
+    }
+
+    .navbar-menu {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .logout-button {
+        width: 100%;
+    }
+}
+
+/* ======= CONTENEDOR GENERAL ======= */
+.content-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 80px);
+    padding: 90px 25px 40px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    width: 100%;
+    max-width: 440px; 
+}
+
+/* ======= LOGIN ======= */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    padding-top: 50px;
+}
+
+.login-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    width: 410px; 
+    text-align: center;
+}
+
+.login-image {
+    width: 115px;
+    height: 115px;
+    background-image: url('./login.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid #ffd974;
+}
+
+h2 {
+    color: #242424;
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.input-group label {
+    color: #444;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #ffd974;
+    box-shadow: 0 0 8px rgba(255, 217, 116, 0.5);
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #242424, #444);
+    color: #ffd974;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-button:hover {
+    background: linear-gradient(90deg, #444, #242424);
+    transform: translateY(-2px);
+}
+
+.login-links {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.login-links a {
+    color: #ffd700;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.login-links a:hover {
+    color: #ffea70;
+    text-decoration: underline;
+}
+
+/* ======= HOME / ABOUT ======= */
+.home-container, .about-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 30px;
+    text-align: center;
+}
+
+.home-content, .about-text {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 48px;
+    border-radius: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    max-width: 580px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-content:hover, .about-text:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.home-title, .about-title {
+    font-size: 38px;
+    color: #242424;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.home-subtitle, .about-text {
+    font-size: 18px;
+    color: #555;
+}
+
+.brand-name {
+    color: #ffd974;
+    font-weight: 700;
+}
+
+
+/* ======= BOTONES ======= */
+.btn-primary {
+    background: linear-gradient(90deg, #242424, #444);
+    color: #ffd974;
+    padding: 13px 26px;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    font-size: 17px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #444, #242424);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #ffd974;
+    color: #242424;
+    border: 1px solid #d4af7f;
+    padding: 13px 26px;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    font-size: 17px;
+}
+
+.btn-secondary:hover {
+    background: #ffe285;
+    transform: translateY(-2px);
+}
+
+/* ======= GALERÍA ======= */
+.gallery-container {
+    padding: 90px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.gallery-title {
+    font-size: 40px;
+    color: #242424;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.gallery-subtitle {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 🔹 antes 250px */
+    gap: 35px;
+    justify-items: center;
+}
+
+.gallery-item {
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 340px; 
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #ffd974;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.gallery-content {
+    padding: 22px;
+    text-align: left;
+}
+
+.gallery-content h3 {
+    font-size: 21px;
+    color: #242424;
+    margin-bottom: 10px;
+}
+
+.gallery-content p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+}
