@@ -1,7 +1,6 @@
 import React from "react";
 import "./styles.css";
 
-// Importa tus imágenes desde la carpeta
 import corte from "./imagenes/cortes.jpg";
 import peinado from "./imagenes/peinado.jpg";
 import secado from "./imagenes/secado.jpg";

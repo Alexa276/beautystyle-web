@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import logo from "./logos.png"; // Asegúrate de tener un logo en la carpeta public o src.
+import logo from "./logos.png"; 
 
 interface NavbarProps {
     onLogout: () => void;
